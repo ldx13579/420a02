@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}标签 - {{ site_title }}{% endblock %}
+
+{% block content %}
+<section class="tags-page">
+    <h2>文章标签</h2>
+    
+    {% if tags %}
+        <div class="tags-cloud">
+            <h3>标签云</h3>
+            <div class="tags-list">
+                {% for tag, posts in tags.items() %}
+                <a href="#{{ tag }}" class="tag tag-{{ 'large' if posts|length > 3 else 'medium' if posts|length > 1 else 'small' }}">
+                    {{ tag }} <span class="tag-count">({{ posts|length }})</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="tags-posts">
+            {% for tag, posts in tags.items() %}
+            <div class="tag-section" id="{{ tag }}">
+                <h3 class="tag-title">
+                    <span class="tag-icon">#</span> {{ tag }}
+                    <span class="tag-post-count">({{ posts|length }} 篇文章)</span>
+                </h3>
+                <ul class="tag-posts-list">
+                    {% for post in posts %}
+                    <li class="tag-post-item">
+                        <span class="tag-post-date">{{ post.date.strftime('%Y-%m-%d') }}</span>
+                        <a href="{{ site_url }}/posts/{{ post.slug }}.html" class="tag-post-title">{{ post.title }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-tags">暂无标签，快去给文章添加标签吧！</p>
+    {% endif %}
+</section>
+{% endblock %}

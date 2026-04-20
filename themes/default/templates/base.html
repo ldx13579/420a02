@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ site_description }}">
+    <meta name="author" content="{{ site_author }}">
+    <title>{% block title %}{{ site_title }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ static_url }}/css/style.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title">
+                <a href="{{ site_url }}">{{ site_title }}</a>
+            </h1>
+            <p class="site-description">{{ site_description }}</p>
+            <nav class="site-nav">
+                <ul>
+                    <li><a href="{{ site_url }}" {% if page_type == 'home' %}class="active"{% endif %}>首页</a></li>
+                    <li><a href="{{ site_url }}/tags.html" {% if page_type == 'tags' %}class="active"{% endif %}>标签</a></li>
+                    <li><a href="{{ site_url }}/archive.html" {% if page_type == 'archive' %}class="active"{% endif %}>归档</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; {{ current_year }} {{ site_author }}. Powered by 静态博客生成器.</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
