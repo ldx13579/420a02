@@ -94,7 +94,14 @@ class PageGenerator:
             'site_author': self.config.SITE_AUTHOR,
             'site_url': '.',  # 相对路径，便于本地预览
             'static_url': './static',
-            'current_year': datetime.now().year
+            'current_year': datetime.now().year,
+            # 个人元素配置
+            'site_logo': getattr(self.config, 'SITE_LOGO', ''),
+            'site_avatar': getattr(self.config, 'SITE_AVATAR', ''),
+            'site_tagline': getattr(self.config, 'SITE_TAGLINE', ''),
+            'site_github': getattr(self.config, 'SITE_GITHUB', ''),
+            'site_twitter': getattr(self.config, 'SITE_TWITTER', ''),
+            'site_email': getattr(self.config, 'SITE_EMAIL', '')
         }
     
     def _generate_index_pages(self, posts: List[Dict[str, Any]]):
