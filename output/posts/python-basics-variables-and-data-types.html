@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="分享技术知识与编程经验">
+    <meta name="author" content="技术写作者">
+    <title>Python基础教程：变量与数据类型 - 我的技术博客</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+    <!-- 固定导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-inner">
+                <a href="." class="navbar-brand">
+                    
+                    <span class="navbar-logo">📝</span>
+                    
+                    <span class="navbar-title">我的技术博客</span>
+                </a>
+                <ul class="navbar-menu">
+                    <li><a href="." >
+                        <i class="fas fa-home"></i> 首页
+                    </a></li>
+                    <li><a href="./tags.html" >
+                        <i class="fas fa-tags"></i> 标签
+                    </a></li>
+                    <li><a href="./archive.html" >
+                        <i class="fas fa-archive"></i> 归档
+                    </a></li>
+                </ul>
+                <button class="navbar-toggle" id="navbarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 头部横幅（包含头像和个人信息） -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                
+                <div class="avatar-wrapper">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="技术写作者" class="site-avatar">
+                    <div class="avatar-ring"></div>
+                </div>
+                
+                <div class="header-text">
+                    <h1 class="site-title">
+                        <a href=".">我的技术博客</a>
+                    </h1>
+                    
+                    <p class="site-tagline">热爱技术，专注写作</p>
+                    
+                    <p class="site-description">分享技术知识与编程经验</p>
+                    <div class="social-links">
+                        
+                        <a href="https://github.com" target="_blank" rel="noopener" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        
+                        
+                        
+                        <a href="mailto:contact@example.com" class="social-link" title="Email">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                        
+                        <a href="./feed.xml" class="social-link" title="RSS">
+                            <i class="fas fa-rss"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-wave">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="rgba(255,255,255,1)" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            
+<article class="post-detail">
+    <header class="post-header">
+        <h1 class="post-title">Python基础教程：变量与数据类型</h1>
+        <div class="post-meta">
+            <span class="post-author">作者: 技术写作者</span>
+            <span class="post-date">发布于: 2026-04-18</span>
+            
+            <span class="post-tags">
+                标签:
+                
+                <a href="./tags.html#Python" class="tag">Python</a>
+                
+                <a href="./tags.html#编程基础" class="tag">编程基础</a>
+                
+                <a href="./tags.html#数据类型" class="tag">数据类型</a>
+                
+            </span>
+            
+        </div>
+    </header>
+    
+    <div class="post-content">
+        <h1 id="python">Python基础教程：变量与数据类型</h1>
+<p>Python是一种简单易学但功能强大的编程语言。在开始编写复杂的Python程序之前，我们需要先了解一些基础概念。</p>
+<h2 id="_1">变量</h2>
+<p>在Python中，变量是用来存储数据的容器。与其他编程语言不同，Python不需要显式声明变量的类型。</p>
+<h3 id="_2">变量命名规则</h3>
+<p>Python的变量命名需要遵循以下规则：</p>
+<ol>
+<li>变量名只能包含字母、数字和下划线</li>
+<li>变量名不能以数字开头</li>
+<li>变量名不能是Python的关键字</li>
+<li>变量名区分大小写</li>
+</ol>
+<h3 id="_3">变量赋值</h3>
+<p>在Python中，使用等号（=）来给变量赋值：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 基本变量赋值</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;张三&quot;</span>
+<span class="n">age</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">height</span> <span class="o">=</span> <span class="mf">1.75</span>
+<span class="n">is_student</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="c1"># 多变量赋值</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">y</span> <span class="o">=</span> <span class="n">z</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="c1"># 交换变量值</span>
+<span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span>
+</code></pre></div>
+
+<h2 id="_4">数据类型</h2>
+<p>Python支持多种数据类型，主要可以分为以下几类：</p>
+<h3 id="1">1. 数字类型</h3>
+<p>Python支持三种不同的数字类型：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 整数（int）</span>
+<span class="n">integer_num</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">negative_num</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span>
+<span class="n">large_num</span> <span class="o">=</span> <span class="mi">1000000</span>
+
+<span class="c1"># 浮点数（float）</span>
+<span class="n">float_num</span> <span class="o">=</span> <span class="mf">3.14</span>
+<span class="n">scientific_num</span> <span class="o">=</span> <span class="mf">2.5e3</span>  <span class="c1"># 2500.0</span>
+
+<span class="c1"># 复数（complex）</span>
+<span class="n">complex_num</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="n">j</span>
+</code></pre></div>
+
+<h3 id="2">2. 字符串类型</h3>
+<p>字符串是Python中最常用的数据类型之一：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 单引号字符串</span>
+<span class="n">single_quote</span> <span class="o">=</span> <span class="s1">&#39;Hello, World!&#39;</span>
+
+<span class="c1"># 双引号字符串</span>
+<span class="n">double_quote</span> <span class="o">=</span> <span class="s2">&quot;Python is great!&quot;</span>
+
+<span class="c1"># 三引号字符串（多行）</span>
+<span class="n">multi_line</span> <span class="o">=</span> <span class="s1">&#39;&#39;&#39;这是一个</span>
+<span class="s1">多行字符串</span>
+<span class="s1">示例&#39;&#39;&#39;</span>
+
+<span class="c1"># 字符串常用操作</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;Hello, Python!&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>           <span class="c1"># 获取长度</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>        <span class="c1"># 转为大写</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>        <span class="c1"># 转为小写</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;Python&quot;</span><span class="p">,</span> <span class="s2">&quot;World&quot;</span><span class="p">))</span>  <span class="c1"># 替换子串</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">))</span>     <span class="c1"># 分割字符串</span>
+</code></pre></div>
+
+<h3 id="3">3. 列表类型</h3>
+<p>列表是Python中最灵活的数据结构之一：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 创建列表</span>
+<span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;apple&quot;</span><span class="p">,</span> <span class="s2">&quot;banana&quot;</span><span class="p">,</span> <span class="s2">&quot;cherry&quot;</span><span class="p">]</span>
+<span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+<span class="n">mixed</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;hello&quot;</span><span class="p">,</span> <span class="mf">3.14</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span>
+
+<span class="c1"># 访问列表元素</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>      <span class="c1"># 第一个元素</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>     <span class="c1"># 最后一个元素</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fruits</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">])</span>    <span class="c1"># 切片</span>
+
+<span class="c1"># 修改列表</span>
+<span class="n">fruits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">)</span>        <span class="c1"># 添加元素</span>
+<span class="n">fruits</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;blueberry&quot;</span><span class="p">)</span> <span class="c1"># 插入元素</span>
+<span class="n">fruits</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">&quot;banana&quot;</span><span class="p">)</span>      <span class="c1"># 移除元素</span>
+<span class="n">fruits</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>                 <span class="c1"># 排序</span>
+</code></pre></div>
+
+<h3 id="4">4. 元组类型</h3>
+<p>元组与列表类似，但元组是不可变的：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 创建元组</span>
+<span class="n">coordinates</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">person</span> <span class="o">=</span> <span class="p">(</span><span class="s2">&quot;张三&quot;</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="s2">&quot;北京&quot;</span><span class="p">)</span>
+
+<span class="c1"># 访问元组元素</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">coordinates</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+
+<span class="c1"># 元组解包</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">coordinates</span>
+<span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">city</span> <span class="o">=</span> <span class="n">person</span>
+</code></pre></div>
+
+<h3 id="5">5. 字典类型</h3>
+<p>字典是键值对的集合：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 创建字典</span>
+<span class="n">person</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;张三&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;age&quot;</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span>
+    <span class="s2">&quot;city&quot;</span><span class="p">:</span> <span class="s2">&quot;北京&quot;</span>
+<span class="p">}</span>
+
+<span class="c1"># 访问字典值</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;age&quot;</span><span class="p">))</span>
+
+<span class="c1"># 修改字典</span>
+<span class="n">person</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;zhangsan@example.com&quot;</span>  <span class="c1"># 添加键值对</span>
+<span class="n">person</span><span class="p">[</span><span class="s2">&quot;age&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">26</span>                          <span class="c1"># 修改值</span>
+<span class="k">del</span> <span class="n">person</span><span class="p">[</span><span class="s2">&quot;city&quot;</span><span class="p">]</span>                           <span class="c1"># 删除键值对</span>
+
+<span class="c1"># 遍历字典</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="6">6. 集合类型</h3>
+<p>集合是无序且不重复的元素集合：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 创建集合</span>
+<span class="n">fruits</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;apple&quot;</span><span class="p">,</span> <span class="s2">&quot;banana&quot;</span><span class="p">,</span> <span class="s2">&quot;cherry&quot;</span><span class="p">}</span>
+<span class="n">numbers</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">}</span>
+
+<span class="c1"># 集合操作</span>
+<span class="n">fruits</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">&quot;date&quot;</span><span class="p">)</span>           <span class="c1"># 添加元素</span>
+<span class="n">fruits</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">&quot;banana&quot;</span><span class="p">)</span>      <span class="c1"># 移除元素</span>
+
+<span class="c1"># 集合运算</span>
+<span class="n">set1</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">}</span>
+<span class="n">set2</span> <span class="o">=</span> <span class="p">{</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">set1</span> <span class="o">|</span> <span class="n">set2</span><span class="p">)</span>  <span class="c1"># 并集</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">set1</span> <span class="o">&amp;</span> <span class="n">set2</span><span class="p">)</span>  <span class="c1"># 交集</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">set1</span> <span class="o">-</span> <span class="n">set2</span><span class="p">)</span>  <span class="c1"># 差集</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">set1</span> <span class="o">^</span> <span class="n">set2</span><span class="p">)</span>  <span class="c1"># 对称差集</span>
+</code></pre></div>
+
+<h2 id="_5">类型转换</h2>
+<p>Python提供了多种类型转换函数：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 基本类型转换</span>
+<span class="n">num_str</span> <span class="o">=</span> <span class="s2">&quot;123&quot;</span>
+<span class="n">num_int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_str</span><span class="p">)</span>
+<span class="n">num_float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">num_int</span><span class="p">)</span>
+<span class="n">num_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">num_float</span><span class="p">)</span>
+
+<span class="c1"># 集合类型转换</span>
+<span class="n">my_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">my_tuple</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">my_list</span><span class="p">)</span>
+<span class="n">my_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">my_list</span><span class="p">)</span>
+
+<span class="c1"># 字符串与列表转换</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;hello,world&quot;</span>
+<span class="n">text_list</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span>
+<span class="n">text_joined</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">text_list</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="_6">总结</h2>
+<p>理解变量和数据类型是学习Python编程的基础。本文介绍了：</p>
+<ol>
+<li><strong>变量</strong>：如何声明、命名和赋值变量</li>
+<li><strong>基本数据类型</strong>：数字、字符串、列表、元组、字典、集合</li>
+<li><strong>类型转换</strong>：如何在不同数据类型之间进行转换</li>
+</ol>
+<p>掌握这些基础知识后，你就可以开始编写更复杂的Python程序了。</p>
+    </div>
+    
+    <footer class="post-footer">
+        <nav class="post-navigation">
+            
+            <div class="prev-post">
+                <span class="nav-label">← 上一篇</span>
+                <a href="./posts/web-development-introduction.html">Web开发入门指南</a>
+            </div>
+            
+            
+            
+            <div class="next-post">
+                <span class="nav-label">下一篇 →</span>
+                <a href="./posts/welcome-to-my-blog.html">欢迎来到我的技术博客</a>
+            </div>
+            
+        </nav>
+    </footer>
+</article>
+
+        </div>
+    </main>
+
+    <!-- 底部 -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>&copy; 2026 技术写作者. All rights reserved.</p>
+                </div>
+                <div class="footer-powered">
+                    <p>Powered by <span class="heart">❤</span> 静态博客生成器</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop" title="返回顶部">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('navbarToggle').addEventListener('click', function() {
+            const menu = document.querySelector('.navbar-menu');
+            menu.classList.toggle('show');
+        });
+
+        // 返回顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.style.opacity = '1';
+                backToTopBtn.style.visibility = 'visible';
+            } else {
+                backToTopBtn.style.opacity = '0';
+                backToTopBtn.style.visibility = 'hidden';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // 导航栏滚动效果
+        const navbar = document.querySelector('.navbar');
+        let lastScrollTop = 0;
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+    </script>
+
+    
+</body>
+</html>

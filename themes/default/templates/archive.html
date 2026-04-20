@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}归档 - {{ site_title }}{% endblock %}
+
+{% block content %}
+<section class="archive-page">
+    <h2>文章归档</h2>
+    
+    {% if archives %}
+        <div class="archive-stats">
+            <p>共 {{ total_posts }} 篇文章，按时间倒序排列</p>
+        </div>
+        
+        <div class="archive-list">
+            {% for year, months in archives.items() %}
+            <div class="archive-year-section">
+                <h3 class="archive-year">{{ year }} 年</h3>
+                
+                {% for month, posts in months.items() %}
+                <div class="archive-month-section">
+                    <h4 class="archive-month">{{ month }} 月 <span class="archive-count">({{ posts|length }} 篇)</span></h4>
+                    <ul class="archive-posts-list">
+                        {% for post in posts %}
+                        <li class="archive-post-item">
+                            <span class="archive-post-date">{{ post.date.strftime('%m-%d') }}</span>
+                            <a href="{{ site_url }}/posts/{{ post.slug }}.html" class="archive-post-title">{{ post.title }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-archive">暂无归档文章</p>
+    {% endif %}
+</section>
+{% endblock %}
